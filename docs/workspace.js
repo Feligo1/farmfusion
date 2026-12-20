@@ -28,7 +28,7 @@ function status(id){return state.alerts.some(a=>a.module===id)?'<span class="chi
 function alertsHTML(list){return list.length?list.map(a=>'<div class="alert"><strong>'+esc(a.title)+'</strong><p>'+esc(a.description)+'</p></div>').join(""):'<p class="empty">No active simulation alerts.</p>'}
 function routeNav(){
  const list=[["overview",{name:"Overview",file:"index.html"}],...Object.entries(moduleInfo)];
- $("nav").innerHTML=list.map(([id,m])=>'<a class="nav-item '+(page===id?'active':'')+'" '+(page===id?'aria-current="page"':'')+' href="'+m.file+'">'+m.name+'</a>').join("");
+ $("nav").innerHTML=list.map(([id,m])=>'<a class="nav-item '+(page===id?'active':'')+'" '+(page===id?'aria-current="page"':'')+' href="'+m.file+'">'+m.name+'</a>').join("")+'<a class="nav-item" href="traceability.html">Identity &amp; traceability</a>';
  $("subtitle").textContent=page==="overview"?"Farm operations and monitoring":moduleInfo[page].summary;
 }
 function chartPanel(title){return '<section class="panel"><div class="panel-title"><h2>'+title+'</h2><small>Latest readings</small></div><canvas class="chart" id="chart" role="img" aria-label="'+title+' over time"></canvas></section>'}
@@ -45,7 +45,7 @@ function fieldHTML(f){
 }
 function detail(){
  const m=moduleInfo[page];
- return '<div class="detail-grid">'+metricHTML(m)+'</div><div class="split">'+chartPanel(m.metrics[0][1]+" trend")+'<section class="panel"><div class="panel-title"><h2>Monitoring alerts</h2><div id="module-status"></div></div><div id="alerts"></div><p class="description">'+m.desc+'</p></section></div>'+
+ return (page==="livestock"?'<section class="records-panel" style="margin-top:0;padding-top:0;border-top:0"><div class="panel-title"><h2>Animal identity and records</h2><a class="primary" href="traceability.html">Open traceability</a></div><p class="description">Register animals, link biometric identities, record vaccination and movement events, and trace recorded contacts.</p></section>':'')+'<div class="detail-grid">'+metricHTML(m)+'</div><div class="split">'+chartPanel(m.metrics[0][1]+" trend")+'<section class="panel"><div class="panel-title"><h2>Monitoring alerts</h2><div id="module-status"></div></div><div id="alerts"></div><p class="description">'+m.desc+'</p></section></div>'+
  (page==="irrigation"?'<section class="panel records-panel"><div class="panel-title"><h2>Virtual pump and automation</h2><span id="pump-state" class="chip"></span></div><p class="sim-note">Each sensor step represents one simulated irrigation minute. Plans stop automatically when their duration ends.</p><p id="plan-state" role="status"></p><div class="control"><div><strong>Manual pump</strong><small>Overrides automatic mode</small></div><button class="switch" type="button" role="switch" aria-label="Manual pump" id="pump" aria-checked="false"></button></div><div class="control"><div><strong>Automatic irrigation</strong><small>Uses moisture thresholds below</small></div><button class="switch" type="button" role="switch" aria-label="Automatic irrigation" id="auto" aria-checked="false"></button></div><form id="thresholds" class="record-form"><label class="field"><span>Switch on below (%)</span><input id="low" type="number" min="1" max="95" required></label><label class="field"><span>Switch off at (%)</span><input id="high" type="number" min="2" max="100" required></label><div class="wide actions"><button class="primary" type="submit">Save thresholds</button><small id="rule-notice" role="status"></small></div></form></section>':'')+
  '<section class="panel records-panel"><div class="panel-title"><h2 id="form-title">'+m.formTitle+'</h2></div><form id="record-form" class="record-form">'+m.fields.map(fieldHTML).join("")+
  (page==="crop"?'<label class="field wide"><span>Crop photo (optional preview)</span><input id="photo" type="file" accept="image/*"><span class="description">Photo preview only. Images are not analyzed or stored.</span><div id="preview"></div></label>':'')+
@@ -118,3 +118,5 @@ if(page!=="overview"){
  }
 }
 renderRecords();updateLive();setInterval(updateLive,1800);window.addEventListener("resize",chart);
+
+if("serviceWorker" in navigator && location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});

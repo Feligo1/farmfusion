@@ -1,0 +1,6 @@
+animal,image,camera,session,role
+DEMO-A,photos/a1.jpg,phone-A,day-1,enrol
+DEMO-A,photos/a2.jpg,phone-A,day-1,enrol
+DEMO-A,photos/a3.jpg,phone-A,day-1,enrol
+DEMO-A,photos/a4.jpg,phone-B,day-2,query
+DEMO-B,photos/b1.jpg,phone-B,day-2,unknown

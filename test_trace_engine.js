@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'),e=require('./docs/trace-engine.js');
+const s=e.sample(1200),start='2026-12-01',end='2026-12-14';
+assert.equal(s.animals.length,1200);
+const index=s.events[0].animal;
+const r=e.evaluate(s.events,index,start,end);
+assert(r.reference.contacts>=r.hybrid.contacts&&r.hybrid.contacts>=r.tag.contacts);
+assert(r.reference.elapsedMs<5000);
+const m=e.simulate(s.events,index,start,end,0,10);assert.equal(m.mean,0);
+const t=e.simulate(s.events,index,start,end,1,10);assert.equal(t.mean,r.reference.contacts);
+const ev=[{animal:'A',site:'X',date:'2026-12-02',type:'movement'},{animal:'B',site:'X',date:'2026-12-02',type:'movement'},{animal:'B',site:'Y',date:'2026-12-01',type:'movement'},{animal:'C',site:'Y',date:'2026-12-01',type:'movement'}];
+assert.deepEqual(e.trace(ev,'A',start,end).map(x=>x.animal),['A','B']);
+console.log(JSON.stringify({animals:s.animals.length,events:s.events.length,index,comparison:r,spreadAtZero:m.mean,spreadAtOne:t.mean},null,2));

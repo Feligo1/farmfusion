@@ -1,5 +1,10 @@
-__pycache__/
-*.py[cod]
 .venv/
-.env
-.DS_Store
+__pycache__/
+*.pyc
+research/data/*
+research/models/*
+!research/data/.gitkeep
+!research/models/.gitkeep
+research/enrolments.json
+research/evaluation.json
+*.part

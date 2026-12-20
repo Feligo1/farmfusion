@@ -28,3 +28,6 @@ Run `node test_virtual_sensors.js` for the web simulator (all scenario alerts, a
 All sensor data are simulated. Rules are demo thresholds, not trained AI models, medical/veterinary diagnoses or agronomic recommendations. No image inference, hardware, shared cloud database or accounts yet. The web edition persists records in the current browser; the original Python simulator resets on restart. Next phases: calibrated field/animal data and validated models, durable database, MQTT device simulation, then optional physical sensors.
 
 Software prototype cost: K0 assuming an existing computer and free Python installation; internet/data and electricity costs may still apply.
+
+## Livestock identity research
+Open Identity & traceability in the deployed workspace. For the model training, full-picture detector, phone validation and local recognition API, follow [research/README.md](research/README.md). The online app operates on browser-local records and a synthetic 1,200-animal benchmark; no model accuracy is claimed before dataset training.

@@ -1,0 +1,3 @@
+animal,image,xmin,ymin,xmax,ymax,split
+DEMO-A,photos/a_full.jpg,100,120,420,360,train
+DEMO-B,photos/b_full.jpg,90,100,410,350,test
