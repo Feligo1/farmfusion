@@ -1,6 +1,9 @@
 # FarmFusion – Phase 1
 A zero-dependency local proof of concept for an integrated agricultural management system. Working name: FarmFusion.
 
+## Online demo
+Visit https://feligo1.github.io/farmfusion/ for the GitHub Pages edition. It uses a browser-local simulator and needs no server, accounts, or API keys. Sessions are independent and reset on reload.
+
 ## Start on Windows
 1. Extract this ZIP.
 2. Ensure Python 3.10+ is installed (free: https://www.python.org/downloads/).
