@@ -1,10 +1,10 @@
 const $=id=>document.getElementById(id);
 const modules={
- crop:{name:"Crop health",icon:"◉",summary:"Virtual crop risk and environmental readings",key:"cropRisk",unit:"%",metrics:[["cropRisk","Simulated crop risk","%",100],["humidity","Air humidity","%",100],["air","Air temperature","°C",45]],desc:"This module demonstrates risk monitoring. No trained image classifier is connected; a photo can be previewed locally, but it is not analyzed."},
- irrigation:{name:"Smart irrigation",icon:"◒",summary:"Soil moisture and virtual pump",key:"moisture",unit:"%",metrics:[["moisture","Soil moisture","%",100],["air","Air temperature","°C",45],["humidity","Air humidity","%",100]],desc:"Test manual and automatic control of a virtual pump. Demo automation switches on below 25% soil moisture and off at 40%."},
- livestock:{name:"Livestock",icon:"◇",summary:"Animal temperature and activity",key:"animalTemp",unit:"°C",metrics:[["animalTemp","Animal temperature","°C",43],["activity","Activity index","%",100]],desc:"Simulated temperature and activity readings demonstrate an anomaly alert workflow. These demo readings cannot diagnose illness."},
- soil:{name:"Soil & fertilizer",icon:"▥",summary:"Soil pH and nitrogen index",key:"ph",unit:" pH",metrics:[["ph","Soil pH","",14],["nitrogen","Nitrogen index","",150],["moisture","Soil moisture","%",100]],desc:"Demo threshold flags identify readings to investigate. Actual fertilizer decisions require calibrated soil tests and local agronomic guidance."},
- storage:{name:"Grain storage",icon:"▤",summary:"Stored grain moisture and temperature",key:"grainMoisture",unit:"%",metrics:[["grainMoisture","Grain moisture","%",30],["grainTemp","Storage temperature","°C",50]],desc:"Virtual grain readings illustrate a storage alert workflow. Thresholds are illustrative and do not certify grain safety."}
+ crop:{name:"Crop health",summary:"Virtual crop risk and environmental readings",key:"cropRisk",unit:"%",metrics:[["cropRisk","Simulated crop risk","%",100],["humidity","Air humidity","%",100],["air","Air temperature","°C",45]],desc:"This module demonstrates risk monitoring. No trained image classifier is connected; a photo can be previewed locally, but it is not analyzed."},
+ irrigation:{name:"Smart irrigation",summary:"Soil moisture and virtual pump",key:"moisture",unit:"%",metrics:[["moisture","Soil moisture","%",100],["air","Air temperature","°C",45],["humidity","Air humidity","%",100]],desc:"Test manual and automatic control of a virtual pump. Demo automation switches on below 25% soil moisture and off at 40%."},
+ livestock:{name:"Livestock",summary:"Animal temperature and activity",key:"animalTemp",unit:"°C",metrics:[["animalTemp","Animal temperature","°C",43],["activity","Activity index","%",100]],desc:"Simulated temperature and activity readings demonstrate an anomaly alert workflow. These demo readings cannot diagnose illness."},
+ soil:{name:"Soil & fertilizer",summary:"Soil pH and nitrogen index",key:"ph",unit:" pH",metrics:[["ph","Soil pH","",14],["nitrogen","Nitrogen index","",150],["moisture","Soil moisture","%",100]],desc:"Demo threshold flags identify readings to investigate. Actual fertilizer decisions require calibrated soil tests and local agronomic guidance."},
+ storage:{name:"Grain storage",summary:"Stored grain moisture and temperature",key:"grainMoisture",unit:"%",metrics:[["grainMoisture","Grain moisture","%",30],["grainTemp","Storage temperature","°C",50]],desc:"Virtual grain readings illustrate a storage alert workflow. Thresholds are illustrative and do not certify grain safety."}
 };
 let state=null, page="overview", busy=false, photoURL=null, loadError=false;
 const fmt=n=>Number(n).toFixed(1).replace(/\.0$/,"");
@@ -12,14 +12,14 @@ const activeAlerts=(id)=>state.alerts.filter(a=>a.module===id);
 const statusChip=id=>activeAlerts(id).length?'<span class="chip warning">Needs attention</span>':'<span class="chip">Normal</span>';
 function route(){const hash=location.hash.slice(1);page=modules[hash]?hash:"overview";render(true);}
 function nav(){
- $("nav").innerHTML=[["overview","Overview","▦"],...Object.entries(modules).map(([k,m])=>[k,m.name,m.icon])].map(([id,name,icon])=>'<a class="nav-item '+(page===id?"active":"")+'" href="#'+id+'"><span class="nav-icon">'+icon+'</span>'+name+'</a>').join("");
+ $("nav").innerHTML=[["overview","Overview"],...Object.entries(modules).map(([k,m])=>[k,m.name])].map(([id,name])=>'<a class="nav-item '+(page===id?"active":"")+'" href="#'+id+'">'+name+'</a>').join("");
 }
 function stat(label,value,note){return '<div class="stat"><small>'+label+'</small><strong>'+value+'</strong><p>'+note+'</p></div>'}
 function alertsHTML(alerts){return alerts.length?alerts.map(a=>'<div class="alert"><strong>'+a.title+'</strong><p>'+a.description+'</p></div>').join(""):'<div class="empty">No active alerts in this simulation.</div>'}
 function chartPanel(title){return '<section class="panel"><div class="panel-title"><h2>'+title+'</h2><small>Recent virtual readings</small></div><canvas class="chart" id="chart" role="img" aria-label="'+title+' over time"></canvas></section>'}
 function overview(){
  const v=state.values;
- return '<div class="grid">'+stat("Virtual sensors","10","Across five modules")+stat("Active alerts",state.alerts.length,state.alerts.length?"Review flagged modules":"All demo checks normal")+stat("Soil moisture",fmt(v.moisture)+"%","Field A · simulated")+stat("Virtual pump",state.pump?"On":"Off",state.auto?"Automatic mode":"Manual mode")+'</div><div class="section-head"><h2>Farm modules</h2><small class="description">5 connected simulations</small></div><div class="module-grid">'+Object.entries(modules).map(([id,m])=>'<a class="module" href="#'+id+'"><div class="module-top"><h3>'+m.name+'</h3>'+statusChip(id)+'</div><span class="val">'+fmt(v[m.key])+m.unit+'</span><p>'+m.summary+'</p><div class="link">View module →</div></a>').join("")+'</div><div class="split">'+chartPanel("Soil moisture trend")+'<section class="panel"><div class="panel-title"><h2>Alerts</h2><small>'+state.alerts.length+' active</small></div>'+alertsHTML(state.alerts)+'</section></div>';
+ return '<div class="grid">'+stat("Virtual sensors","10","Across five modules")+stat("Active alerts",state.alerts.length,state.alerts.length?"Review flagged modules":"All demo checks normal")+stat("Soil moisture",fmt(v.moisture)+"%","Field A · simulated")+stat("Virtual pump",state.pump?"On":"Off",state.auto?"Automatic mode":"Manual mode")+'</div><div class="section-head"><h2>Farm modules</h2><small class="description">5 connected simulations</small></div><div class="module-grid">'+Object.entries(modules).map(([id,m])=>'<a class="module" href="#'+id+'"><div class="module-info"><h3>'+m.name+'</h3><p>'+m.summary+'</p></div><span class="val">'+fmt(v[m.key])+m.unit+'</span>'+statusChip(id)+'<span class="link">View module</span></a>').join("")+'</div><div class="split">'+chartPanel("Soil moisture trend")+'<section class="panel"><div class="panel-title"><h2>Alerts</h2><small>'+state.alerts.length+' active</small></div>'+alertsHTML(state.alerts)+'</section></div>';
 }
 function detail(){
  const m=modules[page],v=state.values;
@@ -57,12 +57,12 @@ function chart(){
  if(key==="ph"){min=Math.max(0,Math.min(min,4));max=Math.max(max,8)}
  else min=Math.max(0,min);
  const l=44,r=w-13,t=12,b=h-29;
- ctx.font="11px system-ui";ctx.fillStyle="#67796a";ctx.strokeStyle="#e2e9e0";
+ ctx.font="11px system-ui";ctx.fillStyle="#626862";ctx.strokeStyle="#e7e8e6";
  for(let i=0;i<=4;i++){let y=b-(b-t)*i/4;ctx.beginPath();ctx.moveTo(l,y);ctx.lineTo(r,y);ctx.stroke();ctx.fillText(fmt(min+(max-min)*i/4),4,y+4);}
  const points=values.map((v,i)=>[l+(r-l)*(values.length===1?0:i/(values.length-1)),b-(v-min)/(max-min)*(b-t)]);
- ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle="#287447";ctx.lineWidth=2.5;ctx.stroke();
- const [x,y]=points[points.length-1];ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fillStyle="#287447";ctx.fill();
- ctx.fillStyle="#67796a";ctx.fillText("Sample "+state.history[0].step,l,h-7);ctx.textAlign="right";ctx.fillText("Latest "+fmt(values.at(-1))+unit,r,h-7);
+ ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle="#4b6456";ctx.lineWidth=2.5;ctx.stroke();
+ const [x,y]=points[points.length-1];ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fillStyle="#4b6456";ctx.fill();
+ ctx.fillStyle="#626862";ctx.fillText("Sample "+state.history[0].step,l,h-7);ctx.textAlign="right";ctx.fillText("Latest "+fmt(values.at(-1))+unit,r,h-7);
 }
 async function fetchState(){if(busy)return;busy=true;try{const r=await fetch("/api/state",{cache:"no-store"});if(!r.ok)throw Error();state=await r.json();loadError=false;render();}catch(e){loadError=true;$("connection").textContent="Simulator disconnected";if(!state)$("content").innerHTML='<div class="panel">Start the Python server and refresh this page.</div>';}finally{busy=false;}}
 async function control(action,value){if(busy){setTimeout(()=>control(action,value),150);return;}busy=true;try{const r=await fetch("/api/control",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,value})});if(!r.ok)throw Error();state=await r.json();render();}catch(e){$("connection").textContent="Control failed — check connection";}finally{busy=false;}}
