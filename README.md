@@ -2,7 +2,7 @@
 A zero-dependency local proof of concept for an integrated agricultural management system. Working name: FarmFusion.
 
 ## Online demo
-Visit https://feligo1.github.io/farmfusion/ for the GitHub Pages edition. It uses a browser-local simulator and needs no server, accounts, or API keys. Sessions are independent and reset on reload.
+Visit https://feligo1.github.io/farmfusion/ for the GitHub Pages edition. The web edition has separate pages for all five modules, editable records, CSV export, browser-local persistence, adjustable irrigation automation, and independent virtual sensor scenarios. No server, account or API key is required. Records and current simulation state are stored in the browser; they are not synced across devices. For local use of this edition, run `python -m http.server 8000 --directory docs` from the repository root and visit http://localhost:8000. The original Python-server prototype remains available below.
 
 ## Start on Windows
 1. Extract this ZIP.

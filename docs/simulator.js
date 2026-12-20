@@ -1,7 +1,7 @@
 /* Offline browser-side simulator for GitHub Pages. */
 class FarmSimulator {
  constructor(now=()=>Date.now(),random=Math.random){
-  this.now=now;this.random=random;
+  this.now=now;this.random=random;this.low=25;this.high=40;
   this.sensors={moisture:[34,0,100,1.4],air:[27.5,10,45,.35],humidity:[64,0,100,1.1],ph:[6.5,3,9,.025],nitrogen:[48,0,150,1],animalTemp:[38.5,35,43,.06],activity:[72,0,100,1.8],grainMoisture:[12.8,5,30,.12],grainTemp:[24.5,5,50,.25],cropRisk:[12,0,100,1.3]};
   this.scenarios={normal:{},dry:{moisture:14,air:36,humidity:30},crop:{cropRisk:82,humidity:89},livestock:{animalTemp:40.5,activity:22},soil:{ph:4.7,nitrogen:19},storage:{grainMoisture:19.5,grainTemp:34}};
   this.reset("normal");
@@ -11,7 +11,7 @@ class FarmSimulator {
  record(){this.history.push({step:this.step,...this.rounded()});this.history=this.history.slice(-40);}
  tick(){
   if(!this.running||this.now()-this.last<1500)return;this.last=this.now();this.step++;
-  if(this.auto){if(this.values.moisture<25)this.pump=true;else if(this.values.moisture>=40)this.pump=false;}
+  if(this.auto){if(this.values.moisture<this.low)this.pump=true;else if(this.values.moisture>=this.high)this.pump=false;}
   for(const [key,[base,lo,hi,jitter]] of Object.entries(this.sensors)){
    let v=this.values[key];if(key==="moisture"){v+=this.pump?2.2:this.scenario==="dry"?-.45:-.18;v+=(this.random()-.5)*.6;}
    else v+=(this.target[key]-v)*.08+(this.random()-.5)*2*jitter;
