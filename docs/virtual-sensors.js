@@ -6,7 +6,7 @@ class FarmSimulator {
   this.scenarios={normal:{},dry:{moisture:14,air:36,humidity:30},crop:{cropRisk:82,humidity:89},livestock:{animalTemp:40.5,activity:22},soil:{ph:4.7,nitrogen:19},storage:{grainMoisture:19.5,grainTemp:34}};
   this.reset("normal");
  }
- reset(scenario){this.scenario=scenario;this.pump=false;this.auto=false;this.running=true;this.values=Object.fromEntries(Object.entries(this.sensors).map(([k,v])=>[k,v[0]]));Object.assign(this.values,this.scenarios[scenario]);this.target={...this.values};this.history=[];this.step=0;this.last=this.now();this.record();}
+ reset(scenario){this.scenario=scenario;this.remaining=0;this.pump=false;this.auto=false;this.running=true;this.values=Object.fromEntries(Object.entries(this.sensors).map(([k,v])=>[k,v[0]]));Object.assign(this.values,this.scenarios[scenario]);this.target={...this.values};this.history=[];this.step=0;this.last=this.now();this.record();}
  rounded(){return Object.fromEntries(Object.entries(this.values).map(([k,v])=>[k,Math.round(v*100)/100]));}
  record(){this.history.push({step:this.step,...this.rounded()});this.history=this.history.slice(-40);}
  tick(){
@@ -16,7 +16,7 @@ class FarmSimulator {
    let v=this.values[key];if(key==="moisture"){v+=this.pump?2.2:this.scenario==="dry"?-.45:-.18;v+=(this.random()-.5)*.6;}
    else v+=(this.target[key]-v)*.08+(this.random()-.5)*2*jitter;
    this.values[key]=Math.max(lo,Math.min(hi,v));
-  }this.record();
+  }if(this.remaining>0){this.remaining--;if(this.remaining===0)this.pump=false;}if(this.auto&&this.values.moisture>=this.high)this.pump=false;this.record();
  }
  alerts(){
   const v=this.values,a=[];const check=(test,module,title,description)=>{if(test)a.push({module,title,description});};
@@ -27,12 +27,13 @@ class FarmSimulator {
   check(v.grainMoisture>=16||v.grainTemp>=32,"storage","Elevated simulated storage risk","Inspect stored grain and ventilation; confirm with real measurements.");
   return a;
  }
- state(){this.tick();return {scenario:this.scenario,values:this.rounded(),history:this.history.map(x=>({...x})),alerts:this.alerts(),pump:this.pump,auto:this.auto,running:this.running,step:this.step};}
+ state(){this.tick();return {scenario:this.scenario,values:this.rounded(),history:this.history.map(x=>({...x})),alerts:this.alerts(),pump:this.pump,auto:this.auto,running:this.running,step:this.step,remaining:this.remaining};}
  control(action,value){
   if(action==="scenario"&&Object.hasOwn(this.scenarios,value))this.reset(value);
   else if(action==="reset")this.reset("normal");
+  else if(action==="runPlan"&&Number.isInteger(value)&&value>0&&value<=1440){this.auto=false;this.pump=true;this.remaining=value;}
   else if(["pump","auto","running"].includes(action)&&typeof value==="boolean"){
-   this[action]=value;if(action==="pump")this.auto=false;if(action==="running")this.last=this.now();
+   this[action]=value;if(action==="pump"){this.auto=false;this.remaining=0;}if(action==="auto"&&value){this.remaining=0;this.pump=this.values.moisture<this.low?true:this.values.moisture>=this.high?false:this.pump;}if(action==="running")this.last=this.now();
   }else throw new Error("Invalid control");
   return this.state();
  }
