@@ -1,0 +1,23 @@
+# FarmFusion – Phase 1
+A zero-dependency local proof of concept for an integrated agricultural management system. Working name: FarmFusion.
+
+## Start on Windows
+1. Extract this ZIP.
+2. Ensure Python 3.10+ is installed (free: https://www.python.org/downloads/).
+3. Double-click START.bat. The dashboard opens at http://127.0.0.1:8000.
+4. Keep the command window open. Press Ctrl+C to stop it.
+Alternatively, run `py -3 server.py --open` from this directory in PowerShell.
+
+## Try the simulator
+- Select **Dry soil**, enter Smart irrigation, then switch on automatic irrigation. Watch the virtual pump raise soil moisture and turn off at the upper demo threshold.
+- Select Crop disease risk, Livestock anomaly, Poor soil conditions or Storage risk to test each module's alert.
+- Use Pause/Resume or Reset. Readings are generated while the dashboard polls the server.
+- Crop photo preview accepts a local image but does not classify it.
+
+## Architecture
+Python standard-library HTTP server, JSON APIs, in-memory sensor simulator and threshold engine, HTML/CSS/JavaScript dashboard. Local binding only; no external network, subscriptions, API keys, equipment or database needed.
+
+## Limitations
+All sensor data are simulated. Rules are demo thresholds, not trained AI models, medical/veterinary diagnoses or agronomic recommendations. No image inference, hardware, persistent storage, accounts or deployment yet. Restarting resets the state. Next phases: calibrated field/animal data and validated models, durable database, MQTT device simulation, then optional physical sensors.
+
+Software prototype cost: K0 assuming an existing computer and free Python installation; internet/data and electricity costs may still apply.
