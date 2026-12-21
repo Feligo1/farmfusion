@@ -4,32 +4,21 @@
 <style>
 *{box-sizing:border-box}body{--bg:#f8f8f2;--ink:#152f26;--line:#d6ded3;--soft:#52675d;--paper:white;margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
 body.dark{--bg:#101c19;--ink:#edf5e9;--line:#374842;--soft:#b0c6bb;--paper:#1b2b26;color-scheme:dark}
-header,main{width:min(1160px,92%);margin:auto}header,nav,.bar,.tools{display:flex;align-items:center;gap:20px;flex-wrap:wrap}header,.bar{justify-content:space-between}header{padding:23px 0}strong{font-size:24px;letter-spacing:-1px}strong i{color:#719835}a,button{color:inherit;text-decoration:none;font:inherit;font-weight:600;cursor:pointer;transition:.18s}button{border:0;background:none;padding:0}a:hover,button:hover{opacity:.76;text-decoration:underline}nav,.tools{font-size:14px}nav a:first-child{border-bottom:2px solid #8eb444}
+header,main{width:min(1160px,92%);margin:auto}header,nav,.bar,.tools{display:flex;align-items:center;gap:20px;flex-wrap:wrap}header,.bar{justify-content:space-between}header{padding:23px 0}strong{font-size:24px;letter-spacing:-1px}strong i{color:#719835}a,button{color:inherit;text-decoration:none;font:inherit;font-weight:600;cursor:pointer;transition:.18s}button{border:0;background:none;padding:0}a:hover,button:hover{opacity:.76;text-decoration:underline}nav,.tools{font-size:14px}
 .hero{position:relative;isolation:isolate;background:#123d30;border-radius:20px;overflow:hidden;padding:42px;color:white}.hero svg{position:absolute;right:0;bottom:0;width:62%;height:min(100%,26vw);z-index:-1}
 small{font-size:12px;font-weight:650;letter-spacing:1.6px;text-transform:uppercase}h1{font-size:clamp(38px,5vw,66px);letter-spacing:-.055em;margin:8px 0;line-height:1.1}h2{letter-spacing:-1px}p{color:var(--soft)}.hero p{color:#dae8db;margin:12px 0 24px}.cta{background:#d4f48a;color:#173423;padding:13px 20px;border-radius:9px}.tools{padding:22px 0;border-bottom:1px solid var(--line)}.bar{margin:25px 0 12px}
 input,select,button.row{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);padding:13px;border-radius:9px;width:100%}#q{width:min(100%,380px)}.row{display:grid;grid-template-columns:1fr 1.3fr 1fr 1fr auto;text-align:left;gap:12px;overflow-wrap:anywhere}button.row{margin-bottom:6px}.empty{text-align:center;padding:36px 12px;border:1px dashed var(--line);border-radius:14px}.empty b{font-size:21px}.empty button{border-bottom:1px solid}dialog{background:var(--paper);color:inherit;border:0;border-radius:18px;width:min(94%,490px);padding:26px;overflow-wrap:anywhere}dialog::backdrop{background:#001c18aa}dialog .bar{margin:0}label{display:block;margin:13px 0}label input,label select{margin-top:6px}footer{padding:32px 0;color:var(--soft);font-size:14px}article{border-top:1px solid var(--line);padding:12px 0}#error{color:#ca653d}
 @media(max-width:800px){.hero{padding:26px 22px 155px}.hero svg{width:min(100%,330px);height:155px}.row{grid-template-columns:1fr 1fr}.row span:last-child{display:none}nav,.tools,header,.bar{gap:12px}.bar h2{margin:0}nav{order:3;width:100%;justify-content:space-between}#q{width:100%}}
 </style>
-<header><strong>Farm<i>Fusion</i></strong><nav><a href="index.html">Herd</a><a href="crop.html">Crops</a><a href="operations.html">Farm operations</a></nav><button id="theme">Dark mode</button></header>
-<main><section class="hero"><small>Copperbelt · Zambia</small><h1>Herd register</h1><p id="stats"></p><button class="cta" id="add">＋ Register animal</button>
-<svg viewBox="0 0 640 300" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
-<defs><linearGradient id="fade"><stop stop-color="#123d30"/><stop offset=".45" stop-color="#123d30" stop-opacity="0"/></linearGradient>
-<g id="ox"><path fill="currentColor" d="M0 45Q3 24 25 22L99 24Q119 1 133 18L144 26L160 21L151 32L161 51Q162 62 148 58L130 48L119 68L112 72L114 113H104L99 73L88 112H78L85 68Q54 76 34 66L29 82L39 113H28L14 79L8 113H-2L4 64Z"/><path d="M139 30Q122 26 127 9Q129 22 144 22M143 24Q157 19 157 7Q164 22 146 30" fill="#f8db99"/><path d="M9 32Q-5 32 -8 82" stroke="currentColor" stroke-width="4" fill="none"/></g></defs>
-<path fill="#84ac8b" d="M0 0H640V300H0Z"/><circle cx="450" cy="112" r="73" fill="#ffe1a1"/>
-<path fill="#507d67" d="M0 134Q120 72 288 138T640 90V300H0Z"/><path fill="#b0bc76" d="M0 163Q170 205 396 155T640 165V300H0Z"/>
-<path fill="#698952" d="M0 158Q390 145 640 242V300H0Z"/><path fill="#244f39" d="M0 268Q355 188 640 223V300H0Z"/>
-<use href="#ox" transform="translate(280 133) scale(.57)" color="#314937"/><use href="#ox" transform="translate(559 126) scale(-1.1 1.1)" color="#102d26"/><use href="#ox" transform="translate(324 202) scale(.53)" color="#e3b477"/><path fill="url(#fade)" d="M0 0H640V300H0Z"/></svg></section>
-<div class="tools"><a href="traceability.html">Identity &amp; traceability ↗</a><a href="livestock.html">Animal observations ↗</a><a href="irrigation.html">Irrigation</a><a href="soil.html">Soil</a><a href="storage.html">Grain storage</a></div>
+<link rel="stylesheet" href="farm-shell.css?v=1"><body data-section="index"><main><section class="intro"><p id="stats"></p><button class="cta" id="add">＋ Register animal</button>
+</section>
+
 <div class="bar"><h2>My cattle</h2><input id="q" type="search" aria-label="Search cattle" placeholder="Search ID, tag, owner or holding"></div>
-<div id="list"></div><footer>Research demo · Records stay in this browser. Use test data only. <a href="traceability.html">Export records ↗</a></footer></main>
+<div id="list"></div><footer>Use test data only. <a href="traceability.html">Export records ↗</a></footer></main>
 <dialog id="modal"><div class="bar"><h2 id="title"></h2><button id="close">Close ×</button></div><div id="panel"></div><div id="error" role="alert"></div></dialog>
-<script>
+<script src="farm-shell.js?v=1"></script><script>
 const $=id=>document.getElementById(id),key='farmfusion-identities-v1'
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-function theme(dark){document.body.classList.toggle('dark',dark);$('theme').textContent=dark?'Light mode':'Dark mode'}
-theme(matchMedia('(prefers-color-scheme:dark)').matches)
-try{if(localStorage.ffTheme)theme(localStorage.ffTheme==='dark')}catch{}
-$('theme').onclick=()=>{theme(!document.body.classList.contains('dark'));try{localStorage.ffTheme=document.body.classList.contains('dark')?'dark':'light'}catch{}}
 let db,raw
 function load(){
  raw=localStorage.getItem(key)
@@ -99,4 +88,4 @@ function refresh(){try{load();render()}catch{$('list').textContent='Cannot read 
 window.onpageshow=refresh
 window.addEventListener('storage',e=>{if(e.key===key&&!$('modal').open)refresh()})
 refresh()
-</script></html>
+</script></body></html>

@@ -1,0 +1,42 @@
+body,body.dark{font:16px/1.5 system-ui,sans-serif;margin:0;background:var(--bg);color:var(--ink);--text:var(--ink);--muted:var(--soft);--panel:var(--paper)}
+body{--bg:#f8f8f2;--ink:#152f26;--line:#d6ded3;--soft:#52675d;--paper:white;--accent:#305a40}
+body.dark{--bg:#101c19;--ink:#edf5e9;--line:#374842;--soft:#b0c6bb;--paper:#1b2b26;color-scheme:dark;--accent:#c5e794}
+body main,body .mast{width:min(1160px,92%);margin:auto;padding:0;display:block;max-width:none}
+body .mast{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:20px 0;gap:14px}
+.mast .wordmark{font-size:24px;letter-spacing:-1px;font-weight:750;color:inherit;text-decoration:none}
+.wordmark i{color:#719835}
+.mast #theme,.outline,body .primary,body .cta{border:1px solid var(--line);border-radius:9px;padding:10px 16px;font:600 14px system-ui;cursor:pointer;color:var(--ink);background:var(--paper)}
+.mast nav{display:flex;flex-direction:row;flex-wrap:wrap;width:100%;padding:0;gap:6px 18px;justify-content:space-between;overflow:visible}
+.mast nav a{font:600 14px/1.45 system-ui;color:var(--soft);padding:6px 0;text-decoration:none;border-bottom:3px solid transparent}
+.mast nav a[aria-current],.mast nav a:hover{color:var(--ink);border-color:#88b345;opacity:1}
+body .intro{position:relative;isolation:isolate;background:#123d30;border-radius:18px;overflow:hidden;padding:32px 36px;margin-bottom:24px;color:white}
+.intro svg{position:absolute;right:0;bottom:0;width:46%;height:100%;z-index:-1}
+.intro small{font:650 12px system-ui;letter-spacing:1.6px;text-transform:uppercase}
+.intro h1{font:700 clamp(32px,4vw,50px)/1.1 system-ui;letter-spacing:-.05em;color:white;margin:10px 0;max-width:65%}
+.intro p{font:400 15px/1.5 system-ui;color:#dae8db;margin:8px 0 0;max-width:55%}
+.intro .cta{margin-top:18px}
+body .primary,body .cta{background:#d4f48a;color:#173423;border-color:transparent}
+body .primary:hover,body .cta:hover{background:#bde96d}
+body h2{font:650 22px/1.3 system-ui;letter-spacing:-.7px}
+body footer{color:var(--soft);border-top:1px solid var(--line);padding:22px 0;margin:30px 0 0;font:14px/1.6 system-ui}
+body .banner{background:none;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 0 20px;margin:0 0 24px}
+body .scenario,.head-right{flex-wrap:wrap;gap:10px}
+body :is(input:not([type=file]),select,textarea,.field input:not([type=file]),.field textarea,.field select,.record-tools input){background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:11px;max-width:100%;font-size:16px}
+body .trace-tabs{flex-direction:row;flex-wrap:wrap;gap:4px 16px}
+body .trace-tabs button.active{color:var(--ink);border-color:#88b345}
+.dark :is(.panel,.module,.stat,.metric,.trace-section,td,th,.alert,.records-panel,.upload,.control,.trace-note,.trace-result){background:transparent;color:var(--ink);border-color:var(--line)}
+.dark :is(h2,h3,.module-info,.module p,.module .link,.val,.text-button,.stat strong,.metric strong,.status,.field span,.alert p,.empty,.description,.actions small,.panel-title small,.section-head small,.banner p,.control small,.trace-section p){color:var(--ink)}
+.dark .module:hover,.dark .outline:hover{background:#294536}
+.dark .chart{background:#eaf1e8;border-radius:10px}
+@media(max-width:760px){
+.mast nav{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px}
+.mast nav a{font-size:13px;padding:5px 0;letter-spacing:-.2px}
+body .mast{gap:10px;padding:14px 0}
+body .intro{padding:22px 18px 25px;border-radius:14px}
+.intro h1,.intro p{max-width:100%}.intro svg{display:none}
+body .banner{align-items:flex-start}.scenario{width:100%}
+body .trace-form label,.record-form>*{min-width:0}
+body .trace-tabs{display:grid;grid-template-columns:1fr 1fr}
+body .trace-tabs button{white-space:normal;text-align:left}
+}
+body .mast nav{margin:0;align-items:center;background:transparent}body .mast #theme{width:auto}body .intro{min-height:180px}body .intro p{margin-bottom:0}body .mast a:hover{opacity:1;text-decoration:none}body .mast nav a{transition:border-color .18s}

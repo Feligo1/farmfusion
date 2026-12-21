@@ -1,5 +1,5 @@
-const CACHE='farmfusion-research-v1';
-const ASSETS=['./','index.html','crop.html','irrigation.html','livestock.html','soil.html','storage.html','traceability.html','workspace.css?v=3','workspace.js?v=4','virtual-sensors.js?v=3','traceability.css?v=1','trace-engine.js?v=1','traceability.js?v=1'];
+const CACHE='farmfusion-research-v2';
+const ASSETS=['./','operations.html','farm-shell.js?v=1','farm-shell.css?v=1','index.html','crop.html','irrigation.html','livestock.html','soil.html','storage.html','traceability.html','workspace.css?v=3','workspace.js?v=5','virtual-sensors.js?v=3','traceability.css?v=1','trace-engine.js?v=1','traceability.js?v=1'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('farmfusion-research-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
