@@ -56,7 +56,7 @@ function updateLive(){
  $("pause").textContent=state.running?"Pause":"Resume";$("scenario").value=state.scenario;
  if(page==="overview"){
   $("summary").innerHTML=stat("Virtual sensors",10,"Across five modules")+stat("Active alerts",state.alerts.length,"Current simulation")+stat("Saved records",records.length,"This browser")+stat("Virtual pump",state.pump?"On":"Off",state.auto?"Automatic mode":"Manual mode");
-  $("modules").innerHTML=Object.entries(moduleInfo).map(([id,m])=>'<a class="module" href="'+m.file+'?ui=2"><div class="module-info"><h3>'+m.name+'</h3><p>'+m.summary+'</p></div><span class="val">'+fmt(state.values[m.key])+m.metrics[0][2]+'</span>'+status(id)+'<span class="link">Open module</span></a>').join("");
+  $("modules").innerHTML=Object.entries(moduleInfo).map(([id,m])=>'<a class="module" href="'+m.file+'"><div class="module-info"><h3>'+m.name+'</h3><p>'+m.summary+'</p></div><span class="val">'+fmt(state.values[m.key])+m.metrics[0][2]+'</span>'+status(id)+'<span class="link">Open module</span></a>').join("");
   $("alerts").innerHTML=alertsHTML(state.alerts);
  }else{
   const m=moduleInfo[page];
