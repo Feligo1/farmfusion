@@ -5,8 +5,8 @@ const pages={
 const current=document.body.dataset.section
 const title=pages[current]
 document.title=title+' | FarmFusion'
-const links=Object.entries(pages).map(([key,name])=>'<a href="'+key+'.html" '+(key===current?'aria-current="page"':'')+'>'+name+'</a>').join('')
-document.body.insertAdjacentHTML('afterbegin','<header class="mast"><a class="wordmark" href="index.html">Farm<i>Fusion</i></a><button id="theme" type="button">Dark mode</button><nav aria-label="Farm tools">'+links+'</nav></header>')
+const links=Object.entries(pages).map(([key,name])=>'<a href="'+key+'.html?ui=2" '+(key===current?'aria-current="page"':'')+'>'+name+'</a>').join('')
+document.body.insertAdjacentHTML('afterbegin','<header class="mast"><a class="wordmark" href="index.html?ui=2">Farm<i>Fusion</i></a><button id="theme" type="button">Dark mode</button><nav aria-label="Farm tools">'+links+'</nav></header>')
 const intro=document.querySelector('.intro')
 intro.insertAdjacentHTML('afterbegin','<small>Copperbelt · Zambia</small><h1>'+title+'</h1>')
 intro.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 640 300" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">

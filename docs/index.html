@@ -14,9 +14,9 @@ input,select,button.row{font:inherit;color:inherit;background:var(--paper);borde
 </section>
 
 <div class="bar"><h2>My cattle</h2><input id="q" type="search" aria-label="Search cattle" placeholder="Search ID, tag, owner or holding"></div>
-<div id="list"></div><footer>Use test data only. <a href="traceability.html">Export records ↗</a></footer></main>
+<div id="list"></div><footer>Use test data only. <a href="traceability.html?ui=2">Export records ↗</a></footer></main>
 <dialog id="modal"><div class="bar"><h2 id="title"></h2><button id="close">Close ×</button></div><div id="panel"></div><div id="error" role="alert"></div></dialog>
-<script src="farm-shell.js?v=1"></script><script>
+<script src="farm-shell.js?v=2"></script><script>
 const $=id=>document.getElementById(id),key='farmfusion-identities-v1'
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 let db,raw
